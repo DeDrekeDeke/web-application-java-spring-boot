@@ -1,0 +1,85 @@
+@baseUrl = http://nginx/api
+
+# @name signin
+POST {{baseUrl}}/auth/signin HTTP/1.1
+content-type: application/json
+
+{
+    "username": "myuser",
+    "password": "mypassword"
+}
+
+###
+
+# @name signin
+POST {{baseUrl}}/auth/signin HTTP/1.1
+content-type: application/json
+
+{
+    "username": "myuser2",
+    "password": "mypassword22"
+}
+
+###
+@access_token = {{signin.response.body.token}}
+
+###
+
+# @name signup
+POST {{baseUrl}}/auth/signup HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "myuser",
+    "password": "mypassword",
+    "email": "email@dom.com"
+}
+
+###
+
+# @name signup
+POST {{baseUrl}}/auth/signup HTTP/1.1
+Content-Type: application/json
+
+{
+    "username": "myuser2",
+    "password": "mypassword",
+    "email": "emai2l@dom.com"
+}
+
+###
+
+# @name root
+GET {{baseUrl}}/ HTTP/1.1
+Authorization: Bearer {{ access_token }}
+
+###
+
+# @name sessionInfo
+GET {{baseUrl}}/auth/session HTTP/1.1
+Authorization: Bearer {{ access_token }}
+
+###
+
+# @name createRecoveryToken
+GET {{baseUrl}}/auth/createrecoverytoken?username=John HTTP/1.1
+
+###
+
+
+# @name resetPassword
+POST {{baseUrl}}/auth/resetpassword HTTP/1.1
+Content-Type: application/json
+
+{
+  "token": "QZYymPKCoTzqGaXF",
+  "newPassword": "john2004"
+}
+
+
+
+
+
+
+
+

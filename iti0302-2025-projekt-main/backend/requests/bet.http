@@ -1,0 +1,44 @@
+@baseUrl = http://nginx/api
+
+# @name signin
+POST {{baseUrl}}/auth/signin HTTP/1.1
+content-type: application/json
+
+{
+    "username": "myuser",
+    "password": "mypassword"
+}
+
+###
+
+# @name signin
+POST {{baseUrl}}/auth/signin HTTP/1.1
+content-type: application/json
+
+{
+    "username": "myuser2",
+    "password": "mypassword"
+}
+
+###
+@access_token = {{signin.response.body.token}}
+
+###
+
+# @name makeBet
+POST {{baseUrl}}/bets
+Authorization: Bearer {{ access_token }}
+Content-Type: application/json
+
+{
+    "topicId": "3747726c-9ffc-4793-b5a1-da3f9be1afc8",
+    "amount": 100,
+    "outcome": false
+}
+
+###
+
+# @name madeBets
+GET {{baseUrl}}/bets/mybets HTTP/1.1
+Authorization: Bearer {{ access_token }}
+

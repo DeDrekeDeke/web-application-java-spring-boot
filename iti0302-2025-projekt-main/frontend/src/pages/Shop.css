@@ -1,0 +1,138 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.shop-container {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, black 0%, #260057 100%);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.shop-header {
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+    margin-bottom: 40px;
+    z-index: 1;
+}
+
+.shop-title {
+    font-size: 4rem;
+    font-weight: bold;
+}
+
+.shop-text-green {
+    color: #39FF14;
+}
+
+.shop-text-yellow {
+    color: #DFFF00;
+}
+
+.packs-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    width: 80%;
+    max-width: 1200px;
+    margin: 0 auto;
+    z-index: 1;
+}
+
+.pack-card {
+    background: #333333;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 8px #f760e7;
+}
+
+.pack-image {
+    width: 100%;
+    max-width: 150px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.pack-price {
+    font-size: 1.2rem;
+    color: #39FF14;
+    margin: 10px 0;
+}
+
+.buy-button {
+    background-color: #240053;
+    border: solid #4900A9 2px;
+    border-radius: 10px;
+    color: white;
+    padding: 1vh;
+    cursor: pointer;
+    transition: border 0.3s;
+    z-index: 1;
+}
+
+.buy-button:hover {
+    border-color: #f760e7;
+}
+
+/* KarBux Display */
+.karbux-display {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #39FF14;
+    background-color: #240053;
+    padding: 10px 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.error-message {
+    margin-top: 20px;
+    color: red;
+    font-size: 1.2rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .shop-title {
+        font-size: 3rem;
+    }
+
+    .packs-container {
+        width: 90%;
+    }
+
+    .pack-card {
+        padding: 10px;
+    }
+
+    .pack-image {
+        max-width: 120px;
+    }
+
+    .pack-price {
+        font-size: 1rem;
+    }
+
+    .buy-button {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+    }
+}

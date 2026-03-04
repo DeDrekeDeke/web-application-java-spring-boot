@@ -1,0 +1,45 @@
+services:
+  backend:
+    image: itikartech/kartech-backend:latest
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    depends_on:
+      - postgres
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - DATABASE_PASSWORD=${DATABASE_PASSWORD:-docker}
+      - JWT_SECRET=${JWT_SECRET}
+      - SENDGRID_API_KEY=${SENDGRID_API_KEY}
+      - FRONTEND_URL=${FRONTEND_URL:-https://kartech.webhop.me}
+  frontend:
+    image: itikartech/kartech-frontend:latest
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      target: production
+  postgres:
+    image: postgres:14.1
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD:-docker}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+  nginx:
+    image: itikartech/kartech-nginx:latest
+    build:
+      context: ./nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - frontend
+      - backend
+    environment:
+      - DOMAIN=${DOMAIN:-}
+      - CERTBOT_EMAIL=${CERTBOT_EMAIL:-}
+    volumes:
+          - letsencrypt:/etc/letsencrypt
+volumes:
+  db-data:
+  letsencrypt:

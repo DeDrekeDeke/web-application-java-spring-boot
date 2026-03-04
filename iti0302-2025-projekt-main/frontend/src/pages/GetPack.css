@@ -1,0 +1,218 @@
+/* Resetting margins, paddings, and box sizing */
+.get-pack-container * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General body styling */
+.get-pack-container {
+    font-family: Arial, sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+    background: black; /* Fallback background */
+    overflow-x: hidden;
+}
+
+/* Gradient background */
+.get-pack-container .gradient-bg {
+    background: linear-gradient(to bottom, black 0%, #260057 100%);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    height: auto; /* Dynamically adjusts height to content */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 20px 0;
+}
+
+/* Main container to arrange texts and image side by side */
+.get-pack-container .main-content {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around; /* Adjust alignment for spacing */
+    align-items: center;
+    width: 90%;
+    max-width: 1200px;
+    margin-top: 20px;
+}
+
+/* Promo text container */
+.get-pack-container .get-pack-text {
+    display: flex;
+    flex-direction: column;
+    position: relative; /* Enable relative positioning for child alignment */
+    align-items: flex-start; /* Align text to the left */
+    margin-right: 50px;
+}
+
+/* Row containing "GET A" */
+.get-pack-container .get-pack-text .promo-text-row.get-a {
+    display: flex;
+    gap: 0.8rem; /* Space between GET and A */
+    position: relative;
+    width: 100%; /* Stretch row to match the box width */
+    justify-content: flex-start; /* Align to the start of the container */
+}
+
+/* Row containing "FREE" */
+.get-pack-container .get-pack-text .promo-text-row.free {
+    position: relative;
+    width: 100%; /* Match the same width as GET A */
+    justify-content: flex-start; /* Align to the start of the container */
+    margin-left: 0; /* Ensure alignment with GET A */
+}
+
+/* Reduce gap between consecutive rows */
+.get-pack-container .get-pack-text .promo-text-row + .promo-text-row {
+    margin-top: -30px; /* Pull rows closer together */
+}
+
+/* Rotated "PACK" */
+.get-pack-container .get-pack-text .promo-text-row.pack {
+    position: absolute;
+    top: 0;
+    right: -40px; /* Bring PACK closer to the main text */
+    writing-mode: vertical-rl;
+    transform: rotate(180deg); /* Rotate vertically */
+    font-size: 6.5rem; /* Font size for PACK to match the combined height + gap */
+    line-height: 1.2; /* Adjust spacing between letters */
+    color: #39FF14; /* Match the green color */
+    height: 7.5rem; /* Combined height of "FREE" and "GET A" plus gap */
+}
+
+/* Individual text styles */
+.get-pack-container .large-text {
+    font-size: 2rem;
+    color: #39FF14;
+}
+
+.get-pack-container .largest-text {
+    font-size: 4rem;
+    color: #DFFF00;
+    font-weight: bold;
+    width: 100%; /* Ensure it aligns with the row edges */
+}
+
+/* Promo image styling */
+.get-pack-container .pack-image {
+    width: 200px;
+    height: auto;
+    margin: 10px 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    filter: blur(1px);
+}
+
+.get-pack-container .pack-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Code input container */
+.get-pack-container .code-input-container {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    align-items: center; /* Center align items */
+    gap: 10px; /* Spacing between input and button */
+    font-size: 1em; /* Smaller text */
+    margin-bottom: 5px; /* Reduced gap */
+    z-index: 1;
+}
+
+/* Input field */
+.get-pack-container .code-input-container input[type="text"] {
+    background-color: #070707; /* Dark background */
+    color: white; /* White text */
+    border: solid #FFC3F9 2px; /* Pink border */
+    border-radius: 6px; /* Rounded corners */
+    height: 4vh; /* Height from inspiration */
+    width: 25vh; /* Width from inspiration */
+    padding: 4px; /* Padding for inner spacing */
+    text-align: center; /* Center-align text */
+    transition: border 0.5s; /* Smooth transition for hover */
+    z-index: 1;
+}
+
+/* Input focus */
+textarea:focus, .get-pack-container input[type="text"]:focus {
+    outline: none; /* Remove default outline */
+    border: solid #f760e7 2px; /* Hover effect border color */
+}
+
+/* Submit button */
+.get-pack-container .code-input-container button {
+    background-color: #240053; /* Dark purple background */
+    border: solid #4900A9 2px; /* Purple border */
+    border-radius: 10px; /* Rounded corners */
+    color: white; /* White text */
+    padding: 1vh; /* Padding for inner spacing */
+    cursor: pointer; /* Pointer cursor on hover */
+    transition: border 0.3s; /* Smooth transition for border only */
+    z-index: 1;
+}
+
+/* Submit button hover */
+.get-pack-container .code-input-container button:hover {
+    border-color: #f760e7; /* Change only the border color */
+}
+
+.get-pack-container .note {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: #aaaaaa;
+}
+
+.get-pack-container .feedback.error {
+    color: red;
+    font-size: 0.9em;
+    margin-top: 10px;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .get-pack-container .main-content {
+        flex-direction: column;
+        align-items: center;
+        margin-top: 10px;
+    }
+
+    .get-pack-container .get-pack-text {
+        align-items: center;
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .get-pack-container .largest-text {
+        font-size: 3rem;
+    }
+
+    .get-pack-container .pack-image {
+        width: 120px;
+        height: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .get-pack-container .largest-text {
+        font-size: 2.5rem;
+    }
+
+    .get-pack-container .pack-image {
+        width: 100px;
+        height: 160px;
+    }
+
+    .get-pack-container .code-input-container p {
+        font-size: 0.9em; /* Even smaller text for smaller screens */
+    }
+}
+

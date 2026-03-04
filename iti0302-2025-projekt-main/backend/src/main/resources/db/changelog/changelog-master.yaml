@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/00-enable-pgcrypto.yaml
+  - include:
+      file: db/changelog/changes/01-create-users-table.yaml
+  - include:
+      file: db/changelog/changes/02-create-topics-table.yaml
+  - include:
+      file: db/changelog/changes/03-create-bets-table.yaml
+  - include:
+      file: db/changelog/changes/04-create-recovery-tokens.yaml
+  - include:
+      file: db/changelog/changes/05-create-card-transactions.yaml
+  - include:
+      file: db/changelog/changes/06-create-cardpack-transactions.yaml
+  - include:
+      file: db/changelog/changes/07-create-inventory-item.yaml

@@ -1,0 +1,7 @@
+databaseChangeLog:
+- changeSet:
+    id: enable-pgcrypto
+    author: rasmpe
+    changes:
+      - sql:
+          sql: "CREATE EXTENSION IF NOT EXISTS pgcrypto;"

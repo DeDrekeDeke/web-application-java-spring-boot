@@ -1,0 +1,45 @@
+@baseUrl = http://nginx/api
+
+# @name signin
+POST {{baseUrl}}/auth/signin HTTP/1.1
+content-type: application/json
+
+{
+    "username": "myuser",
+    "password": "mypassword"
+}
+
+###
+@access_token = {{signin.response.body.token}}
+
+###
+
+# @name createTopic
+POST {{baseUrl}}/topics
+Authorization: Bearer {{ access_token }}
+Content-Type: application/json
+
+{
+    "description": "awdw",
+    "betDeadline": "2026-10-16T18:00:00Z"
+}
+
+
+###
+
+# @name setOutCome
+PUT {{baseUrl}}/topics/0975c687-47b8-4462-9a82-4b6268680dc6/
+Authorization: Bearer {{ access_token }}
+Content-Type: application/json
+
+{
+    "outcome": true
+}
+
+### @name getAllTopics
+GET {{baseUrl}}/topics?created=true
+Authorization: Bearer {{ access_token }}
+
+
+### @name getTopicById
+GET {{baseUrl}}/topics/0daf1b85-4b31-4985-af9b-92e6ae0c0844

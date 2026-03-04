@@ -1,0 +1,53 @@
+databaseChangeLog:
+  - changeSet:
+      id: 03-create-bets-table
+      author: rasmpe
+      changes:
+        - createTable:
+            tableName: bets
+            columns:
+              - column:
+                  name: id
+                  type: UUID
+                  defaultValueComputed: gen_random_uuid()
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: amount
+                  type: INTEGER
+                  constraints:
+                    nullable: false
+              - column:
+                  name: outcome
+                  type: BOOLEAN
+                  constraints:
+                    nullable: false
+              - column:
+                  name: topic_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: UUID
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: bets
+            baseColumnNames: topic_id
+            referencedTableName: topics
+            referencedColumnNames: id
+            constraintName: fk_bets_topic
+        - addForeignKeyConstraint:
+            baseTableName: bets
+            baseColumnNames: user_id
+            referencedTableName: users
+            referencedColumnNames: id
+            constraintName: fk_bets_user

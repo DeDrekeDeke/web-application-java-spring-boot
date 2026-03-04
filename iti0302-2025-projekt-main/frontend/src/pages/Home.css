@@ -1,0 +1,92 @@
+.home-background {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  background-attachment: fixed;
+}
+
+/* Promo Container */
+.promo-container {
+  margin: 0 auto;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  column-gap: 12rem;
+  row-gap: 5rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* Promo Card */
+.promo-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  backdrop-filter: blur(5px);
+}
+
+/* Text Styling */
+.promo-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Free Pack Layout */
+
+.large-text {
+  font-size: 2rem;
+  color: #39ff14;
+}
+
+.largest-text {
+  font-size: 3.5rem;
+  color: #dfff00;
+  font-weight: bold;
+}
+
+/* Image */
+.promo-image {
+  width: 200px;
+  height: auto;
+  margin: 15px 0;
+  filter: brightness(0.9);
+}
+
+/* Button */
+.promo-button {
+  font-size: 1rem;
+  padding: 10px 20px;
+  color: white;
+  background-color: limegreen;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.promo-button:hover {
+  background-color: darkgreen;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .promo-container {
+    flex-direction: column;
+  }
+  .promo-card {
+    width: 90%;
+  }
+  .largest-text {
+    font-size: 2.5rem;
+  }
+}

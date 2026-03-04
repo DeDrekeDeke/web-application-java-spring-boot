@@ -1,0 +1,79 @@
+.promo-button-container {
+    text-decoration: none; /* Prevent underline for anchor links */
+}
+
+.promo-button {
+    width: 220px;
+    height: 50px;
+    background-color: #240053;
+    border: 2px solid #4900A9;
+    outline: none;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 60px;
+    position: relative;
+    z-index: 0;
+    overflow: visible;
+}
+
+.promo-button::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    background: linear-gradient(45deg,
+        #ff0000,
+        #ff7300,
+        #fffb00,
+        #48ff00,
+        #00ffd5,
+        #002bff,
+        #7a00ff,
+        #ff00c8,
+        #ff0000);
+    background-size: 400% 400%;
+    border-radius: 60px;
+    z-index: -1;
+    filter: blur(5px);
+    animation: glowing 10s linear infinite;
+    opacity: 0;
+}
+
+.promo-button::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #240053;
+    left: 0;
+    top: 0;
+    z-index: -1;
+    border-radius: 60px;
+}
+
+.promo-button:hover::before {
+    opacity: 1;
+}
+
+.promo-button:active {
+    color: #000;
+}
+
+.promo-button:active::after {
+    background: transparent;
+}
+
+@keyframes glowing {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}

@@ -1,0 +1,28 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:14.1
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=${DATABASE_PASSWORD:-docker}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      retries: 5
+
+  backend-test:
+      build:
+        context: ./backend
+        target: build
+      working_dir: /app
+      depends_on:
+        postgres:
+          condition: service_healthy
+      environment:
+        - SPRING_PROFILES_ACTIVE=test
+        - DATABASE_PASSWORD=${DATABASE_PASSWORD:-docker}
+        - JWT_SECRET=${JWT_SECRET}
+        - SENDGRID_API_KEY=${SENDGRID_API_KEY}
+        - FRONTEND_URL=${FRONTEND_URL:-https://kartech.webhop.me}
+      command: gradle test -Dspring.profiles.active=test

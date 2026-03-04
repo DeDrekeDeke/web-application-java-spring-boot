@@ -1,0 +1,45 @@
+.whole-page {
+    background: linear-gradient(to bottom, black 0%, #260057 100%);
+    text-align: center;
+    height: 100vh;
+    overflow: overlay;
+
+}
+
+#background canvas {
+    z-index: -1;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    }
+
+/* BASE */
+html {
+	font-size: 16px;
+	box-sizing: border-box; /* Makes width/height include padding and borders */
+	margin: 0;
+	padding: 0;
+	height: 100%;
+}
+
+*, *::before, *::after {
+  	box-sizing: inherit;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+	font-family: sans-serif;
+}
+
+.nav-links {
+    display: flex;
+    text-decoration: none;
+    color: white;
+    padding: 0.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: max-content;
+  }
+

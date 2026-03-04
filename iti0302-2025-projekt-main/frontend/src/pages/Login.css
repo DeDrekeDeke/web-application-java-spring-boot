@@ -1,0 +1,58 @@
+.forms {
+    max-width: max-content;
+    max-height: max-content;
+    background-color: #202020;
+    border: solid #FFC3F9 2px;
+    border-radius: 10px;
+    color: white;
+    text-align: left;
+    padding: 2vh;   
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10vh;
+    z-index: 1;
+    position: relative;
+}
+
+.submit{
+    margin-top: 2vh;
+    display: flex;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #240053;
+    border: solid #4900A9 2px;
+    border-radius: 10px;
+    color: white;
+    padding: 1vh;
+    position: relative;
+}
+
+.submit:hover{
+    border: solid #f760e7 2px;
+    transition: 0.5s;
+}
+
+.input_field {
+    background-color: #070707;
+    color: white;
+    border-radius: 6px;
+    height: 4vh;
+    width: 25vh;
+    padding: 4px;
+    margin-bottom: 0.5vh;
+    margin-top: 0.5vh;
+}
+
+a:visited{
+    text-decoration: none;
+    color: white;
+}
+
+a:hover{
+    color: #f760e7;
+}
+
+textarea:focus, input:focus{
+    outline: none;
+}

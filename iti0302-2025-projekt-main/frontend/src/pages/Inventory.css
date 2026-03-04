@@ -1,0 +1,102 @@
+/* ANIMATIONS */
+@keyframes btn-glow { /* Creates vertical gradient effect */
+	0% { background-position: 0 100%; }
+	100% { background-position: 0 300%; }
+}
+
+/* OPENED CARD CONTENT */
+.opened-card-background {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	border-radius: inherit;
+}
+/* Border effect */
+.opened-card-background::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	border: 0.0625rem solid var(--rarity-color);
+	box-shadow: 0 0 0.625rem var(--rarity-color), 
+				0 0 1.25rem var(--rarity-color),
+				inset 0 0 0.625rem var(--rarity-color);
+}
+/* Animated gradient overlay */
+.opened-card-background::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(20deg, 
+		var(--rarity-color-30), var(--rarity-color-10) 10%,
+		var(--rarity-color-30) 20%, var(--rarity-color-10) 30%,
+		var(--rarity-color-30) 40%, var(--rarity-color-10) 50%,
+		var(--rarity-color-30) 60%, var(--rarity-color-10) 70%,
+		var(--rarity-color-30) 80%, var(--rarity-color-10) 90%,
+		var(--rarity-color-30)) 0 100% / 100% 300%;
+	animation: btn-glow 10s linear infinite;
+	filter: blur(0.2rem);
+	mix-blend-mode: overlay;
+}
+
+/* CARD GLOW */
+.card-glow {
+	position: relative;
+	overflow: hidden;
+}
+
+.card-glow::before {
+	content: '';
+	position: absolute;
+	top: -50%;
+	left: -50%;
+	width: 200%;
+	height: 200%;
+	transform: rotate(30deg);
+	pointer-events: none;
+}
+
+/* Rarity glow colors */
+.card-glow-common::before {
+	background: linear-gradient(to bottom right,
+		rgba(107, 114, 128, 0) 0%,
+		rgba(107, 114, 128, 0.2) 50%,
+		rgba(107, 114, 128, 0) 100%);
+}
+.card-glow-uncommon::before {
+	background: linear-gradient(to bottom right,
+		rgba(16, 185, 129, 0) 0%,
+		rgba(16, 185, 129, 0.2) 50%,
+		rgba(16, 185, 129, 0) 100%);
+}
+.card-glow-rare::before {
+	background: linear-gradient(to bottom right,
+		rgba(59, 130, 246, 0) 0%,
+		rgba(59, 130, 246, 0.2) 50%,
+		rgba(59, 130, 246, 0) 100%);
+}
+.card-glow-epic::before {
+	background: linear-gradient(to bottom right,
+		rgba(147, 51, 234, 0) 0%,
+		rgba(147, 51, 234, 0.2) 50%,
+		rgba(147, 51, 234, 0) 100%);
+}
+.card-glow-legendary::before {
+	background: linear-gradient(to bottom right,
+		rgba(59, 130, 246, 0) 0%,
+		rgba(255, 215, 0, 0.2) 50%,
+		rgba(59, 130, 246, 0) 100%);
+}
+
+/* MODAL */
+.fixed-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, 0.5);
+	z-index: 50;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 1rem;
+}
